@@ -32,7 +32,7 @@ public final class EndermanWarningClient {
             return;
         double maxDistance = config.radius * config.radius;
         for (Entity entity : minecraft.level.entitiesForRendering()) {
-            if (entity instanceof EnderMan enderman && enderman.isCreepy()
+            if (entity instanceof EnderMan enderman && enderman.hasBeenStaredAt()
                 && enderman.distanceToSqr(minecraft.player) <= maxDistance) {
                 warning = true;
                 break;
