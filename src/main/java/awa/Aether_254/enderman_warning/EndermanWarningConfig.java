@@ -1,4 +1,4 @@
-package awa.Aether_254.compass_overlay;
+package awa.Aether_254.enderman_warning;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,12 +7,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import net.neoforged.fml.loading.FMLPaths;
 
-public final class CompassOverlayConfig {
+public final class EndermanWarningConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("compass_overlay.json");
+    private static final Path PATH = FMLPaths.CONFIGDIR.get().resolve("enderman_warning.json");
     private static Data data = new Data();
 
-    private CompassOverlayConfig() {
+    private EndermanWarningConfig() {
     }
 
     public static Data get() {
@@ -32,8 +32,8 @@ public final class CompassOverlayConfig {
     }
 
     public static void save() {
-        data.x = Math.max(0, Math.min(10000, data.x));
-        data.y = Math.max(0, Math.min(10000, data.y));
+        data.radius = Math.max(4, Math.min(128, data.radius));
+        data.soundCooldownTicks = Math.max(10, Math.min(1200, data.soundCooldownTicks));
         try {
             Files.createDirectories(PATH.getParent());
             Files.writeString(PATH, GSON.toJson(data));
@@ -43,9 +43,9 @@ public final class CompassOverlayConfig {
 
     public static final class Data {
         public boolean enabled = true;
-        public boolean requireCompass = true;
-        public int x = 8;
-        public int y = 8;
-        public boolean shadow = true;
+        public int radius = 32;
+        public boolean purpleWarning = true;
+        public boolean sound = true;
+        public int soundCooldownTicks = 100;
     }
 }

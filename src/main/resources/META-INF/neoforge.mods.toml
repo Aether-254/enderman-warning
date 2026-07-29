@@ -3,27 +3,27 @@ loaderVersion="[4,)"
 license="MIT"
 
 [[mods]]
-modId="compass_overlay"
+modId="enderman_warning"
 version="${version}"
-displayName="Compass Overlay"
+displayName="Enderman Warning"
 authors="Aether_254"
-description='''Shows the player's cardinal heading and yaw while a compass is present in the inventory.'''
+description='''Warns the player with a purple border and sound when an angry Enderman is nearby.'''
 
-[[dependencies.compass_overlay]]
+[[dependencies.enderman_warning]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.219,)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.enderman_warning]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="CLIENT"
 
-[[dependencies.compass_overlay]]
+[[dependencies.enderman_warning]]
 modId="cloth_config"
 type="required"
 versionRange="[15.0.140,)"
